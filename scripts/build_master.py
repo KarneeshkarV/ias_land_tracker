@@ -9,11 +9,14 @@ Pipeline (intentionally thin — state-specific logic lives in state config modu
   4. Apply state enrichment (StateConfig from the registry) to master rows.
   5. Write the per-state enriched CSV and the per-state Markdown summary.
 
+Use ``--all-states`` to merge IAS+IPS once, enrich **every** registered cadre in
+one pass, and write a combined CSV of all officers whose cadre matched any
+state (plus the full enriched master).
+
 State configs are grouped under ``ias_land_tracker/states/with_captcha`` and
 ``.../without_captcha``; register new ones in ``states/__init__.py``.
 
-CLI: ``--list-states``, ``--list-no-captcha``, or ``--state <CODE>`` (required
-for a full build unless listing).
+CLI: ``--list-states``, ``--list-no-captcha``, ``--all-states``, or ``--state``.
 """
 
 from __future__ import annotations
@@ -30,7 +33,12 @@ if str(_HERE) not in sys.path:
 
 from ias_land_tracker.csv_export import write_dicts_to_csv  # noqa: E402
 from ias_land_tracker.db import read_officers  # noqa: E402
-from ias_land_tracker.enrich import apply_state_enrichment, filter_to_state  # noqa: E402
+from ias_land_tracker.enrich import (  # noqa: E402
+    apply_all_registered_states,
+    apply_state_enrichment,
+    filter_enriched_rows,
+    filter_to_state,
+)
 from ias_land_tracker.markdown_report import build_state_markdown_table  # noqa: E402
 from ias_land_tracker.merge import (  # noqa: E402
     MASTER_COLUMNS,
@@ -58,6 +66,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--list-no-captcha",
         action="store_true",
         help="Print state codes configured without a captcha step; then exit.",
+    )
+    parser.add_argument(
+        "--all-states",
+        action="store_true",
+        help=(
+            "Enrich for every state in the registry and write "
+            "master_officers_all_states.csv plus master_officers_all_states_matched.csv."
+        ),
     )
     parser.add_argument(
         "--state",
@@ -96,10 +112,16 @@ def main(argv: list[str] | None = None) -> int:
         ):
             print(f"{cfg.code}\t{cfg.name}\t{cfg.portal_url}")
         return 0
-    if not args.state:
+    if args.all_states and args.state:
         print(
-            "error: --state is required unless --list-states or --list-no-captcha "
-            "is given",
+            "error: use either --all-states or --state, not both",
+            file=sys.stderr,
+        )
+        return 2
+    if not args.state and not args.all_states:
+        print(
+            "error: --state or --all-states is required unless --list-states or "
+            "--list-no-captcha is given",
             file=sys.stderr,
         )
         return 2
@@ -118,6 +140,23 @@ def main(argv: list[str] | None = None) -> int:
     master = merge_ias_ips(ias_rows, ips_rows)
     write_dicts_to_csv(master, args.out_dir / "master_officers.csv", MASTER_COLUMNS)
     print(f"[merge] master rows: {len(master)}")
+
+    if args.all_states:
+        counts = apply_all_registered_states(master, STATE_REGISTRY)
+        for code in sorted(counts):
+            cfg = STATE_REGISTRY[code]
+            print(f"[enrich] {code} ({cfg.name}): {counts[code]} officers matched")
+        matched = filter_enriched_rows(master)
+        all_path = args.out_dir / "master_officers_all_states.csv"
+        matched_path = args.out_dir / "master_officers_all_states_matched.csv"
+        write_dicts_to_csv(master, all_path, MASTER_COLUMNS)
+        write_dicts_to_csv(matched, matched_path, MASTER_COLUMNS)
+        print(f"[write] {all_path} ({len(master)} rows, portal fields where cadre matched)")
+        print(f"[write] {matched_path} ({len(matched)} rows, all configured cadres)")
+        ias_n = sum(1 for r in matched if r.get("Service") == "IAS")
+        ips_n = sum(1 for r in matched if r.get("Service") == "IPS")
+        print(f"[summary] matched IAS: {ias_n}, matched IPS: {ips_n}")
+        return 0
 
     state_cfg = get_state(args.state)
     enriched_count = apply_state_enrichment(master, state_cfg)

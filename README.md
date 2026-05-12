@@ -41,6 +41,7 @@ scripts/
 uv run scripts/extract_ips_civil_list.py        # one-time: 4,539 IPS officers
 uv run scripts/extract_ias_up_civil_list.py     # one-time: 542 UP IAS officers
 uv run scripts/build_master.py --state UP       # produces all Phase 1 UP artifacts
+uv run scripts/build_master.py --all-states     # IAS+IPS merge + enrich every registered cadre → combined CSVs
 uv run scripts/build_master.py --list-states    # all registered codes + captcha flag
 uv run scripts/build_master.py --list-no-captcha
 ```

@@ -6,6 +6,8 @@ when matched, fills State_Portal, Portal_URL, Search_Instructions, Remarks.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from .states.base import StateConfig
 
 
@@ -41,3 +43,23 @@ def apply_state_enrichment(rows: list[dict], state_cfg: StateConfig) -> int:
 
 def filter_to_state(rows: list[dict], state_cfg: StateConfig) -> list[dict]:
     return [r for r in rows if _matches(r.get("Cadre", ""), state_cfg.cadre_labels)]
+
+
+def apply_all_registered_states(
+    rows: list[dict], registry: Mapping[str, StateConfig]
+) -> dict[str, int]:
+    """Run ``apply_state_enrichment`` once per registry entry (sorted by code).
+
+    Cadre label sets are expected to be disjoint across states so each officer
+    row is enriched at most once; if two configs share a label, the earlier
+    code in sort order wins for matching rows (avoid overlapping labels).
+    """
+    counts: dict[str, int] = {}
+    for code in sorted(registry):
+        counts[code] = apply_state_enrichment(rows, registry[code])
+    return counts
+
+
+def filter_enriched_rows(rows: list[dict]) -> list[dict]:
+    """Rows that received any portal enrichment (``State_Portal`` non-empty)."""
+    return [r for r in rows if (r.get("State_Portal") or "").strip()]
