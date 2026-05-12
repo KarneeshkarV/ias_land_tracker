@@ -12,6 +12,7 @@ MASTER_COLUMNS = [
     "Present_Posting",
     "State_Portal",
     "Portal_URL",
+    "Portal_Captcha_Required",
     "Search_Instructions",
     "Expected_Land_Details",
     "Khasra_Plot_No",
@@ -25,6 +26,7 @@ MASTER_COLUMNS = [
 _EMPTY_ENRICHMENT = {
     "State_Portal": "",
     "Portal_URL": "",
+    "Portal_Captcha_Required": "",
     "Search_Instructions": "",
     "Expected_Land_Details": "",
     "Khasra_Plot_No": "",

@@ -1,6 +1,6 @@
 """Karnataka state config (Phase 3 — wired, dormant until --state KA)."""
 
-from .base import StateConfig
+from ..base import StateConfig
 
 
 KA = StateConfig(
@@ -9,6 +9,7 @@ KA = StateConfig(
     cadre_labels=("Karnataka", "KA"),
     portal_name="Karnataka Bhoomi (Land Records)",
     portal_url="https://landrecords.karnataka.gov.in/",
+    requires_captcha=True,
     search_instructions_template=(
         "1. Open https://landrecords.karnataka.gov.in/.\n"
         "2. Services → 'View RTC and MR' (Record of Rights, Tenancy and Crops).\n"

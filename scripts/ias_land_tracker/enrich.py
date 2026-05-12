@@ -23,6 +23,9 @@ def apply_state_enrichment(rows: list[dict], state_cfg: StateConfig) -> int:
             continue
         row["State_Portal"] = state_cfg.portal_name
         row["Portal_URL"] = state_cfg.portal_url
+        row["Portal_Captcha_Required"] = (
+            "yes" if state_cfg.requires_captcha else "no"
+        )
         row["Search_Instructions"] = state_cfg.search_instructions_template.format(
             full_name=row.get("Officer_Name", "")
         )

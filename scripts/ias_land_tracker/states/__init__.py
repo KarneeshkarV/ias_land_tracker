@@ -1,21 +1,29 @@
-"""State registry.
+"""State registry and helpers.
 
-To add a new state:
-  1. Create scripts/ias_land_tracker/states/<state_name>.py exporting a StateConfig.
-  2. Import it below and add it to STATE_REGISTRY.
-That's the entire change. No other module needs editing.
+States live in subpackages for maintainability:
+
+* ``with_captcha`` — portals whose operator instructions include a captcha step.
+* ``without_captcha`` — portals configured for a **public** lookup path with no
+  captcha in the documented steps (re-verify before automation).
+
+To add a state: add a module under the appropriate subpackage, export a
+``StateConfig`` instance, import it below, and append to ``STATE_REGISTRY``.
 """
 
-from .base import StateConfig
-from .uttar_pradesh import UP
-from .rajasthan import RJ
-from .karnataka import KA
+from __future__ import annotations
 
+from .base import StateConfig
+from .with_captcha import KA, RJ, UP
+from .without_captcha import GA, HP, JH, UK
 
 STATE_REGISTRY: dict[str, StateConfig] = {
     "UP": UP,
     "RJ": RJ,
     "KA": KA,
+    "UK": UK,
+    "HP": HP,
+    "GA": GA,
+    "JH": JH,
 }
 
 
@@ -30,3 +38,17 @@ def get_state(code: str) -> StateConfig:
 
 def list_states() -> list[StateConfig]:
     return list(STATE_REGISTRY.values())
+
+
+def list_states_by_captcha(requires_captcha: bool) -> list[StateConfig]:
+    """Return configs whose ``requires_captcha`` flag matches the argument."""
+    return [cfg for cfg in STATE_REGISTRY.values() if cfg.requires_captcha is requires_captcha]
+
+
+__all__ = (
+    "StateConfig",
+    "STATE_REGISTRY",
+    "get_state",
+    "list_states",
+    "list_states_by_captcha",
+)

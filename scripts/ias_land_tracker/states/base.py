@@ -9,8 +9,12 @@ from dataclasses import dataclass
 class StateConfig:
     """One state's portal + cadre-matching + instruction-template config.
 
-    Adding a new state = create states/<name>.py exporting a StateConfig
-    instance, then register it in states/__init__.py. No other code changes.
+    States are grouped in package subfolders (`with_captcha`, `without_captcha`)
+    for clarity; the registry in ``states/__init__.py`` is the single import surface.
+
+    ``requires_captcha`` describes the **public** name / RoR lookup path described
+    in ``search_instructions_template``. Portals change often — operators should
+    re-verify before any automation.
     """
 
     code: str
@@ -20,3 +24,4 @@ class StateConfig:
     portal_url: str
     search_instructions_template: str
     default_remarks: str
+    requires_captcha: bool = True

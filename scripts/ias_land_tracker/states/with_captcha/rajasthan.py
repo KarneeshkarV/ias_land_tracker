@@ -1,6 +1,6 @@
 """Rajasthan state config (Phase 2 — wired, dormant until --state RJ)."""
 
-from .base import StateConfig
+from ..base import StateConfig
 
 
 RJ = StateConfig(
@@ -9,6 +9,7 @@ RJ = StateConfig(
     cadre_labels=("Rajasthan", "RJ"),
     portal_name="Rajasthan Apnakhata (e-Dharti)",
     portal_url="https://apnakhata.raj.nic.in/",
+    requires_captcha=True,
     search_instructions_template=(
         "1. Open https://apnakhata.raj.nic.in/Owner_wise/DistrictMap.aspx "
         "(Owner-wise search).\n"

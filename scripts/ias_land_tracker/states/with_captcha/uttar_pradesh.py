@@ -1,6 +1,6 @@
 """Uttar Pradesh state config (Phase 1)."""
 
-from .base import StateConfig
+from ..base import StateConfig
 
 
 UP = StateConfig(
@@ -9,6 +9,7 @@ UP = StateConfig(
     cadre_labels=("Uttar Pradesh", "UP", "U.P."),
     portal_name="Uttar Pradesh Bhulekh (UPBhulekh)",
     portal_url="https://upbhulekh.gov.in/",
+    requires_captcha=True,
     search_instructions_template=(
         "1. Open https://upbhulekh.gov.in/\n"
         "2. Click 'खतौनी (अधिकार अभिलेख) की नक़ल देखें' / 'View Khatauni'.\n"

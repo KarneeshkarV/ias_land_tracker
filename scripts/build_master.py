@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Orchestrator: read IAS + IPS sqlite, merge, enrich for a state, write CSVs + Markdown.
 
-Pipeline (intentionally thin — all state-specific logic lives in state config files):
+Pipeline (intentionally thin — state-specific logic lives in state config modules):
+
   1. Read both sqlite DBs into list[dict].
   2. Merge into the master schema (adds Service column, normalises column names).
   3. Write per-service CSVs and the unenriched master CSV.
   4. Apply state enrichment (StateConfig from the registry) to master rows.
   5. Write the per-state enriched CSV and the per-state Markdown summary.
 
-Adding a new state needs ZERO changes here — just register its StateConfig in
-scripts/ias_land_tracker/states/__init__.py.
+State configs are grouped under ``ias_land_tracker/states/with_captcha`` and
+``.../without_captcha``; register new ones in ``states/__init__.py``.
+
+CLI: ``--list-states``, ``--list-no-captcha``, or ``--state <CODE>`` (required
+for a full build unless listing).
 """
 
 from __future__ import annotations
@@ -33,7 +37,11 @@ from ias_land_tracker.merge import (  # noqa: E402
     merge_ias_ips,
     to_master_row,
 )
-from ias_land_tracker.states import STATE_REGISTRY, get_state  # noqa: E402
+from ias_land_tracker.states import (  # noqa: E402
+    STATE_REGISTRY,
+    get_state,
+    list_states_by_captcha,
+)
 
 
 _ROOT = _HERE.parent
@@ -42,10 +50,20 @@ _ROOT = _HERE.parent
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--list-states",
+        action="store_true",
+        help="Print all registered state codes and exit.",
+    )
+    parser.add_argument(
+        "--list-no-captcha",
+        action="store_true",
+        help="Print state codes configured without a captcha step; then exit.",
+    )
+    parser.add_argument(
         "--state",
-        required=True,
+        required=False,
         choices=sorted(STATE_REGISTRY),
-        help="State code from the registry (UP/RJ/KA).",
+        help="State code from the registry.",
     )
     parser.add_argument("--limit", type=int, default=20, help="Rows in the Markdown summary.")
     parser.add_argument(
@@ -66,6 +84,25 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
+    if args.list_states:
+        for code in sorted(STATE_REGISTRY):
+            cfg = STATE_REGISTRY[code]
+            cap = "captcha" if cfg.requires_captcha else "no-captcha"
+            print(f"{code}\t{cfg.name}\t{cap}")
+        return 0
+    if args.list_no_captcha:
+        for cfg in sorted(
+            list_states_by_captcha(False), key=lambda c: c.code
+        ):
+            print(f"{cfg.code}\t{cfg.name}\t{cfg.portal_url}")
+        return 0
+    if not args.state:
+        print(
+            "error: --state is required unless --list-states or --list-no-captcha "
+            "is given",
+            file=sys.stderr,
+        )
+        return 2
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     ias_rows = read_officers(args.ias_db, args.ias_table)

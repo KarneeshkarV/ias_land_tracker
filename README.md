@@ -13,6 +13,8 @@ Combine IAS + IPS Civil Lists and produce ready-to-use search instructions for o
 
 Phase 2 (Rajasthan) and Phase 3 (Karnataka) — state configs are wired but require their own per-state IAS extractors (the all-India IAS Civil List on DoPT is gated behind an interactive UI; each state publishes its own cadre list separately).
 
+Additional cadres (Uttarakhand, Himachal Pradesh, Goa, Jharkhand) use `states/without_captcha/` templates for portals configured **without** a captcha step on the documented public lookup path — re-verify before any automation.
+
 ## Layout
 
 ```
@@ -23,15 +25,14 @@ scripts/
   ias_land_tracker/                    pipeline package — one file per stage
     db.py                              sqlite → list[dict]
     csv_export.py                      DictWriter wrapper
-    merge.py                           IAS+IPS → master schema
+    merge.py                           IAS+IPS → master schema (+ Portal_Captcha_Required)
     enrich.py                          apply StateConfig to master rows
     markdown_report.py                 per-state Markdown table
-    states/                            one file per state — registry pattern
-      base.py                          StateConfig dataclass
-      uttar_pradesh.py                 UP config (active)
-      rajasthan.py                     RJ config (wired, dormant)
-      karnataka.py                     KA config (wired, dormant)
-      __init__.py                      STATE_REGISTRY + get_state()
+    states/
+      base.py                          StateConfig (includes requires_captcha)
+      with_captcha/                    UP, RJ, KA — captcha in operator steps
+      without_captcha/                 UK, HP, GA, JH — no captcha in configured steps
+      __init__.py                      STATE_REGISTRY, get_state, list_states_by_captcha
 ```
 
 ## Run
@@ -40,24 +41,26 @@ scripts/
 uv run scripts/extract_ips_civil_list.py        # one-time: 4,539 IPS officers
 uv run scripts/extract_ias_up_civil_list.py     # one-time: 542 UP IAS officers
 uv run scripts/build_master.py --state UP       # produces all Phase 1 UP artifacts
+uv run scripts/build_master.py --list-states    # all registered codes + captcha flag
+uv run scripts/build_master.py --list-no-captcha
 ```
 
 ## Add a new state
 
-1. Create `scripts/ias_land_tracker/states/<state>.py` exporting a `StateConfig`.
-2. Register it in `scripts/ias_land_tracker/states/__init__.py`.
+1. Add `scripts/ias_land_tracker/states/with_captcha/<state>.py` **or** `states/without_captcha/<state>.py`, exporting a `StateConfig` (set `requires_captcha` to match the folder).
+2. Import the instance in `scripts/ias_land_tracker/states/__init__.py` and add it to `STATE_REGISTRY`.
 3. Add a sibling `scripts/extract_ias_<code>_civil_list.py` if the state publishes a separate IAS list (or extend the existing IAS sqlite with another state's rows).
 4. Run `uv run scripts/build_master.py --state <CODE>`.
 
-No other code changes needed — the orchestrator is state-agnostic.
+No other pipeline changes are required — `build_master.py` stays state-agnostic.
 
 ## Caveats
 
-- All three portals scope name search to **District → Tehsil/Taluk → Village**. Civil List rows don't include home village, so instructions are templates the operator parameterizes per district.
+- All listed portals scope name search to **District → Tehsil/Taluk → Village** (or the state’s equivalent). Civil List rows don't include home village, so instructions are templates the operator parameterizes per district.
 - ~1,000 manual searches for UP cadre alone.
 - Common-name false positives — disambiguate by father's name + DOB.
 - Land in spouse / HUF / dependent name won't surface here; cross-check DoPT IPR filings.
-- Portals use captchas — no automated scraping in this project.
+- Many portals use captchas; configs in `without_captcha/` omit that step for the **public** path described — sites can add captcha or OTP anytime. This project does not automate portal scraping.
 
 ## Sources
 
@@ -66,3 +69,7 @@ No other code changes needed — the orchestrator is state-agnostic.
 - UP Bhulekh: https://upbhulekh.gov.in/
 - Rajasthan Apnakhata: https://apnakhata.raj.nic.in/
 - Karnataka Bhoomi: https://landrecords.karnataka.gov.in/
+- Uttarakhand Bhulekh UK: https://bhulekh.uk.gov.in/
+- Himachal LRC: https://lrc.hp.nic.in/
+- Goa Revenue: https://www.goa.gov.in/department/revenue/
+- Jharkhand Jharbhoomi: https://jharbhoomi.jharkhand.gov.in/

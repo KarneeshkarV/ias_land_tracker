@@ -26,9 +26,15 @@ def _cell(value) -> str:
 def build_state_markdown_table(
     rows: list[dict], state_cfg: StateConfig, limit: int = 20
 ) -> str:
+    captcha_line = (
+        "yes (public search path)"
+        if state_cfg.requires_captcha
+        else "no (configured public path — re-verify)"
+    )
     head = (
         f"# Phase 1 — {state_cfg.name} Cadre Officers (first {limit} of {len(rows)})\n\n"
         f"**Portal:** [{state_cfg.portal_name}]({state_cfg.portal_url})\n\n"
+        f"**Captcha on configured public path:** {captcha_line}\n\n"
         f"**Cadre labels matched:** {', '.join(state_cfg.cadre_labels)}\n\n"
     )
     header_row = "| " + " | ".join(_COLUMNS) + " |\n"
