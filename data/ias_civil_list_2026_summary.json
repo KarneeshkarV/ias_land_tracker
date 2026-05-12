@@ -1,0 +1,376 @@
+{
+  "source_url": "http://niyuktionline.upsdc.gov.in/civil-list-ias.htm",
+  "source_version": "UP IAS Civil List (niyuktionline.upsdc.gov.in)",
+  "as_on_date": "01/01/2026",
+  "html_path": "data/source/up_civil_list_ias.html",
+  "scope": "UP-cadre IAS officers only",
+  "total_officers_extracted": 542,
+  "batch_counts": {
+    "1989": 2,
+    "1990": 2,
+    "1991": 4,
+    "1992": 2,
+    "1993": 2,
+    "1994": 3,
+    "1995": 8,
+    "1996": 6,
+    "1997": 4,
+    "1998": 6,
+    "1999": 4,
+    "2000": 8,
+    "2001": 4,
+    "2002": 6,
+    "2003": 6,
+    "2004": 6,
+    "2005": 6,
+    "2006": 7,
+    "2007": 9,
+    "2008": 14,
+    "2009": 25,
+    "2010": 20,
+    "2011": 23,
+    "2012": 45,
+    "2013": 30,
+    "2014": 56,
+    "2015": 29,
+    "2016": 37,
+    "2017": 28,
+    "2018": 31,
+    "2019": 20,
+    "2020": 29,
+    "2021": 27,
+    "2022": 13,
+    "2023": 20
+  },
+  "cadre_counts": {
+    "SK": 1,
+    "Uttar Pradesh": 541
+  },
+  "duplicate_goi_ids": [
+    "066600",
+    "116V13"
+  ],
+  "missing_by_column": {
+    "full_name": 0,
+    "allotment_year_batch": 0,
+    "cadre": 0,
+    "date_of_birth": 542,
+    "date_of_retirement_superannuation": 542,
+    "present_posting_designation": 0,
+    "pay_level_scale": 542,
+    "educational_qualifications": 542,
+    "source_of_recruitment": 542,
+    "identity_no_goi_id": 365,
+    "home_state": 542,
+    "date_of_appointment_to_ias": 542,
+    "date_of_appointment_to_present_post": 542,
+    "awards_decorations": 542,
+    "source_pdf": 0,
+    "source_page": 0,
+    "up_id_number": 0,
+    "place_of_posting": 7
+  },
+  "warning_row_count": 365,
+  "warning_rows": [
+    {
+      "row_number": 39,
+      "name": "Smt.Neena Sharma",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 43,
+      "name": "Smt.Sanyukta Samaddar",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 48,
+      "name": "Smt.Dhanlaxmi K.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 51,
+      "name": "Ranvir Prasad",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 52,
+      "name": "Shashi Bhushan Lal Susheel",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 53,
+      "name": "Ajay Kumar Shukl",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 54,
+      "name": "Smt.Aparna U.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 55,
+      "name": "S.V.S. Ranga Rao",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 56,
+      "name": "Pankaj Kumar",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 57,
+      "name": "Sameer Verma",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 58,
+      "name": "Gouri Shanker Priyadarshi",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 59,
+      "name": "Dr.Senthil Pandian C.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 61,
+      "name": "Smt.Manisha Trighatia",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 62,
+      "name": "Smt.Ministhy S.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 63,
+      "name": "Mayur Maheshwari",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 64,
+      "name": "Adusumilli V Raja Mouli",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 66,
+      "name": "Dr. Pinky Jowel",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 68,
+      "name": "Ravikumar N. G.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 70,
+      "name": "Vijay Vishwas Pant",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 71,
+      "name": "Dr.Raj Shekhar",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 72,
+      "name": "Gaurav Dayal",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 73,
+      "name": "Dr.Balkar Singh",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 74,
+      "name": "Surendra Singh",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 75,
+      "name": "Smt.Kanchan Verma",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 76,
+      "name": "Dr.Lokesh M.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 77,
+      "name": "Govindaraju N. S.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 78,
+      "name": "Aunjaneya Kumar Singh",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 79,
+      "name": "Gurrala Sreenivasulu",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 80,
+      "name": "Kaushal Raj Sharma",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 81,
+      "name": "Dr.Sarika Mohan",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 82,
+      "name": "Zuhair Bin Saghir",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 83,
+      "name": "Smt.Selva Kumari J.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 84,
+      "name": "Pranjal Yadav",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 85,
+      "name": "Dr.Hrishikesh Bhaskar Yashod",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 86,
+      "name": "Abhishek Prakash",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 87,
+      "name": "Smt.Sheetal Verma",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 88,
+      "name": "Alok Tiwari",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 89,
+      "name": "Suhas L.Y.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 90,
+      "name": "Smt.Chaitra V.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 91,
+      "name": "Naveen Kumar G.S.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 92,
+      "name": "Dr. Muthukumarasamy B.",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 93,
+      "name": "Prabhu Narain Singh",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 94,
+      "name": "Abhay .",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 95,
+      "name": "Dr.Adarsh Singh",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 96,
+      "name": "Smt.Kinjal Singh",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 97,
+      "name": "Smt.Saumya Agarwal",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 98,
+      "name": "Dr.Saroj Kumar",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 99,
+      "name": "K. Vijayendra Pandian",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 100,
+      "name": "Pawan Kumar",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    },
+    {
+      "row_number": 101,
+      "name": "Kumar Ravikant Singh",
+      "goi_id": "",
+      "notes": "missing_goi_id"
+    }
+  ]
+}
